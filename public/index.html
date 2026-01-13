@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Transcriber (API)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>TikTok Transcriber</h1>
+            <p>動画ファイルを高精度に文字起こしします（ファイルアップロード専用）</p>
+        </header>
+
+        <main>
+            <div class="card input-card">
+                <div id="section-file" class="input-section">
+                    <div class="input-group">
+                        <label for="file-upload">動画・音声ファイル (MP4, MP3, etc)</label>
+                        <input type="file" id="file-upload" accept="video/*,audio/*">
+                    </div>
+                </div>
+
+                <div class="settings-toggle" id="settings-toggle">
+                    <span>⚙️ API設定 (Keys)</span>
+                </div>
+
+                <div class="input-group settings-content" id="settings-content">
+                    <label for="openai-key">OpenAI API Key <span class="optional">(Optional if using
+                            Fal.ai)</span></label>
+                    <input type="password" id="openai-key" placeholder="sk-...">
+
+                    <label for="fal-key" style="margin-top: 1rem;">Fal.ai API Key <span class="optional">(Optional if
+                            using OpenAI)</span></label>
+                    <input type="password" id="fal-key" placeholder="key-...">
+
+
+                </div>
+
+                <button id="transcribe-btn" class="primary-btn">
+                    <span class="btn-text">文字起こしを開始</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div class="card result-card hidden" id="result-card">
+                <div class="result-header">
+                    <h2>文字起こし結果</h2>
+                    <button id="copy-btn" class="icon-btn" title="コピー">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="result-content">
+                    <textarea id="transcription-text" readonly></textarea>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI Whisper / Fal.ai & RapidAPI</p>
+        </footer>
+    </div>
+
+    <style>
+        .mode-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+    <script src="script.js"></script>
+</body>
+
+</html>
